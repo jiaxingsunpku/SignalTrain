@@ -1,0 +1,111 @@
+<div class="tool-panel" id="agents-tool-panel">
+    <div class="tool-header">
+        <h2>🤖 智能体列表</h2>
+        <div class="tool-header-info">
+            <span class="header-badge">训练诊断</span>
+            <span class="header-text">面向多智能体训练的路口、观测和动作空间视图</span>
+        </div>
+        <button class="close-btn" onclick="dashboard.closeTool()">×</button>
+    </div>
+
+    <div class="tool-content agents-content">
+        <div class="agents-sidebar">
+            <div class="config-section">
+                <h3>训练概览</h3>
+                <div class="agent-summary-card">
+                    <div class="agent-summary-label">当前路网</div>
+                    <div class="agent-summary-value" id="agents-current-map">加载中...</div>
+                </div>
+                <div class="agent-summary-card">
+                    <div class="agent-summary-label">可训练智能体</div>
+                    <div class="agent-summary-value" id="agents-trainable-count">0</div>
+                </div>
+                <div class="agent-summary-card">
+                    <div class="agent-summary-label">训练状态</div>
+                    <div class="agent-summary-value small" id="agents-training-status">待命</div>
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h3>筛选</h3>
+                <div class="form-group">
+                    <label>搜索智能体</label>
+                    <input type="text" id="agents-search" class="form-input" placeholder="路口ID或邻居ID">
+                </div>
+                <div class="form-group">
+                    <label>训练角色</label>
+                    <select id="agents-role-filter" class="form-select">
+                        <option value="">全部</option>
+                        <option value="trainable">策略训练智能体</option>
+                        <option value="context">环境上下文路口</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>排序方式</label>
+                    <select id="agents-sort" class="form-select">
+                        <option value="priority">样本优先级</option>
+                        <option value="congestion">拥堵程度</option>
+                        <option value="lanes">入向车道数</option>
+                        <option value="id">路口ID</option>
+                    </select>
+                </div>
+                <button class="btn btn-secondary" onclick="dashboard.loadTrainingAgentsList()">
+                    <span class="btn-icon">🔄</span>
+                    刷新列表
+                </button>
+            </div>
+
+            <div class="config-section">
+                <h3>算法配置</h3>
+                <div class="agent-profile-list" id="agents-algorithm-profiles">
+                    <div class="loading-message compact">加载中...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="agents-main-panel">
+            <div class="agents-overview-strip">
+                <div class="metric-card">
+                    <div class="metric-label">总智能体</div>
+                    <div class="metric-value compact" id="agents-total-count">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">平均观测规模</div>
+                    <div class="metric-value compact" id="agents-avg-observation">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">最大邻居数</div>
+                    <div class="metric-value compact" id="agents-max-neighbors">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">模型存量</div>
+                    <div class="metric-value compact" id="agents-model-total">0</div>
+                </div>
+            </div>
+
+            <div class="agents-workspace">
+                <div class="agents-list-panel">
+                    <div class="agents-list-header">
+                        <h3>训练智能体</h3>
+                        <div class="agents-list-meta" id="agents-list-meta">加载中...</div>
+                    </div>
+                    <div class="agents-list" id="agents-list">
+                        <div class="loading-message">正在加载智能体列表...</div>
+                    </div>
+                </div>
+
+                <div class="agents-detail-pane" id="agents-detail-panel">
+                    <div class="panel-header">
+                        <h2 id="agents-detail-title">智能体详情</h2>
+                    </div>
+                    <div class="panel-content" id="agents-detail-content">
+                        <div class="panel-placeholder">
+                            <div class="placeholder-icon">🤖</div>
+                            <p>选择智能体查看训练特征</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

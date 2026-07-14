@@ -1,0 +1,30 @@
+includes:
+- configs/agents/tsc/base.yml
+logger:
+  save_model: true
+  save_rate: 10
+model:
+  batch_size: 360
+  gamma: 0.95
+  graphic: false
+  learning_rate: 0.00025
+  load_model: false
+  name: ppo_pfrl
+  one_hot: true
+  phase: true
+  test_model: true
+  train_model: true
+  vehicle_max: 1
+trainer:
+  action_interval: 10
+  buffer_size: 360
+  episodes: 300
+  learning_start: -1
+  ngpu: -1
+  steps: 3600
+  test_interval: 10
+  test_steps: 3600
+  test_when_train: true
+  thread: 4
+  update_model_rate: 1
+  update_target_rate: 10

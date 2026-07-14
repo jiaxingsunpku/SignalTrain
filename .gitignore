@@ -1,0 +1,61 @@
+# 本地配置与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python 环境与缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# 前端依赖与构建产物
+node_modules/
+.parcel-cache/
+.vite/
+
+# 日志与进程文件
+*.log
+*.pid
+debug_logs/
+dashboard/debug_logs/
+trainer/debug_logs/
+
+# 可再生成的缓存与运行产物
+cache/
+dashboard/cache/
+dashboard/experiments/
+dashboard/continual_learning/
+trainer/data/output_data/
+*.mdb
+
+# 运行时配置快照
+*.backup
+*.comparison_backup
+
+# 智能体协作与过程文件
+AGENTS.md
+CLAUDE.md
+memory.md
+phases/
+tasks/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

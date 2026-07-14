@@ -1,0 +1,240 @@
+<div class="tool-panel" id="training-tool-panel">
+    <div class="tool-header">
+        <h2>🎓 模型训练</h2>
+        <div class="tool-header-info">
+            <span class="header-badge">模型训练</span>
+            <span class="header-text">配置并启动模型训练任务</span>
+        </div>
+        <button class="close-btn" onclick="dashboard.closeTool()">×</button>
+    </div>
+    
+    <div class="tool-content training-content">
+        <!-- 左侧：训练配置 -->
+        <div class="training-config-panel">
+            <div class="config-section">
+                <h3>📝 基本信息</h3>
+                <div class="form-group">
+                    <label>模型名称</label>
+                    <input type="text" id="model-name" class="form-input" placeholder="例如: my_model" required>
+                    <span class="form-hint">用于保存模型文件</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>模型描述</label>
+                    <textarea id="model-description" class="form-textarea" placeholder="描述模型的特点、用途等..." rows="3"></textarea>
+                </div>
+            </div>
+            
+            <div class="config-section">
+                <h3>🗺️ 场景配置</h3>
+                <div class="form-group">
+                    <label>路网场景</label>
+                    <select id="sim-scenario" class="form-select">
+                        <option value="">加载中...</option>
+                    </select>
+                    <span class="form-hint">将从系统自动加载可用地图</span>
+                </div>
+                
+                <div class="form-group">
+                    <label>交通需求</label>
+                    <select id="traffic-demand" class="form-select">
+                        <option value="onfly">在线生成 (LibSignal默认)</option>
+                        <option value="json_flow">JSON流量</option>
+                        <option value="fixed">固定需求</option>
+                        <option value="full_day">全天需求</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                <div class="form-group">
+                        <label>推理仿真步数</label>
+                    <input type="number" id="sim-length" class="form-input" value="3600" min="600" step="100">
+                    </div>
+                    <div class="form-group">
+                        <label>训练仿真步数</label>
+                        <input type="number" id="sim-steps" class="form-input" value="5000" min="100" step="100">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>交通流量倍数</label>
+                    <input type="number" id="traffic-scale" class="form-input" value="2.0" min="0.1" max="10" step="0.1">
+                </div>
+            </div>
+            
+            <div class="config-section">
+                <h3>🧠 模型配置</h3>
+                <div class="form-group">
+                    <label>训练算法</label>
+                    <select id="algorithm-select" class="form-select">
+                        <option value="colight">CoLight</option>
+                        <option value="ppo">PPO-PFRL</option>
+                    </select>
+                    <span class="form-hint">选择要在 Dashboard 中训练或继续训练的算法</span>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="resume-training" class="form-checkbox">
+                        从已有模型继续训练
+                    </label>
+                </div>
+                
+                <div class="form-group" id="resume-model-group" style="display: none;">
+                    <label>选择基础模型</label>
+                    <select id="base-model" class="form-select">
+                        <option value="">加载中...</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="config-section">
+                <h3>⚙️ 训练参数</h3>
+                    <div class="form-group">
+                    <label>训练轮数 (episodes)</label>
+                    <input type="number" id="n-epochs" class="form-input" value="200" min="1" step="1">
+                    <span class="form-hint">训练多少个episode，每个episode运行训练仿真步数</span>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Batch Size</label>
+                        <input type="number" id="batch-size" class="form-input" value="64" min="1" step="1">
+                        <span class="form-hint">从经验回放buffer中采样的批次大小</span>
+                    </div>
+                    <div class="form-group">
+                        <label>学习率</label>
+                        <input type="number" id="learning-rate" class="form-input" value="0.001" min="0.00001" max="0.01" step="0.00001">
+                        <span class="form-hint">神经网络优化器的学习率</span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gamma (折扣因子)</label>
+                        <input type="number" id="gamma" class="form-input" value="0.95" min="0" max="1" step="0.01">
+                        <span class="form-hint">未来奖励的折扣系数，越大越重视长期回报</span>
+                    </div>
+                    <div class="form-group">
+                        <label>GAE Lambda</label>
+                        <input type="number" id="gae-lambda" class="form-input" value="0.9" min="0" max="1" step="0.01">
+                        <span class="form-hint">优势估计的权衡参数（仅部分算法使用）</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>奖励配置</label>
+                    <div class="reward-config">
+                        <div class="reward-item">
+                            <label class="reward-label">
+                                <input type="checkbox" class="reward-checkbox" data-reward="pressure" checked>
+                                <span>压力 (Pressure)</span>
+                            </label>
+                            <input type="number" class="reward-weight" data-reward="pressure" value="1.0" min="0" max="10" step="0.1">
+                        </div>
+                        
+                        <div class="reward-item">
+                            <label class="reward-label">
+                                <input type="checkbox" class="reward-checkbox" data-reward="greenwave">
+                                <span>绿波 (Green Wave)</span>
+                            </label>
+                            <input type="number" class="reward-weight" data-reward="greenwave" value="0.5" min="0" max="10" step="0.1" disabled>
+                        </div>
+                        
+                        <div class="reward-item">
+                            <label class="reward-label">
+                                <input type="checkbox" class="reward-checkbox" data-reward="queue">
+                                <span>队列长度 (Queue)</span>
+                            </label>
+                            <input type="number" class="reward-weight" data-reward="queue" value="1.0" min="0" max="10" step="0.1" disabled>
+                        </div>
+                        
+                        <div class="reward-item">
+                            <label class="reward-label">
+                                <input type="checkbox" class="reward-checkbox" data-reward="delay">
+                                <span>延迟 (Delay)</span>
+                            </label>
+                            <input type="number" class="reward-weight" data-reward="delay" value="1.0" min="0" max="10" step="0.1" disabled>
+                        </div>
+                        
+                        <div class="reward-item">
+                            <label class="reward-label">
+                                <input type="checkbox" class="reward-checkbox" data-reward="speed">
+                                <span>速度 (Speed)</span>
+                            </label>
+                            <input type="number" class="reward-weight" data-reward="speed" value="1.0" min="0" max="10" step="0.1" disabled>
+                        </div>
+                        
+                        <div class="reward-item">
+                            <label class="reward-label">
+                                <input type="checkbox" class="reward-checkbox" data-reward="throughput">
+                                <span>通行量 (Throughput)</span>
+                            </label>
+                            <input type="number" class="reward-weight" data-reward="throughput" value="1.0" min="0" max="10" step="0.1" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="config-section">
+                <h3>💾 保存设置</h3>
+                <div class="form-group">
+                    <label>测试与保存间隔</label>
+                    <input type="number" id="save-epochs" class="form-input" value="10" min="1" step="1">
+                    <span class="form-hint">每N个episode执行一次测试并保存模型</span>
+                </div>
+            </div>
+            
+            <div class="training-actions">
+                <button class="btn btn-primary btn-large" id="start-training-btn" onclick="dashboard.startTraining()">
+                    <span class="btn-icon">🚀</span>
+                    开始训练
+                </button>
+                <button class="btn btn-secondary" onclick="dashboard.loadDefaultTrainingConfig()">
+                    恢复默认配置
+                </button>
+            </div>
+        </div>
+        
+        <!-- 右侧：训练状态 -->
+        <div class="training-status-panel">
+            <div class="status-placeholder" id="training-status-placeholder">
+                <div class="placeholder-icon">📊</div>
+                <h3>等待开始训练</h3>
+                <p>配置训练参数后点击"开始训练"按钮</p>
+            </div>
+            
+            <div class="status-content" id="training-status-content" style="display: none;">
+                <div class="status-header">
+                    <h3>训练进度</h3>
+                    <div class="status-badge" id="training-status-badge">准备中</div>
+                </div>
+                
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span>当前进度</span>
+                        <span id="progress-text">0 / 0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="log-section">
+                    <h4>训练日志</h4>
+                    <div class="log-container" id="training-log">
+                        <div class="log-entry">[系统] 等待训练开始...</div>
+                    </div>
+                </div>
+                
+                <div class="training-control">
+                    <button class="btn btn-danger" id="stop-training-btn" onclick="dashboard.stopTraining()">
+                        <span class="btn-icon">⏹</span>
+                        停止训练
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,146 @@
+<div class="tool-panel" id="continual-learning-tool-panel">
+    <div class="tool-header">
+        <h2>🔁 持续学习</h2>
+        <div class="tool-header-info">
+            <span class="header-badge">离线更新</span>
+            <span class="header-text">真实数据接收、参数更新和前端模型同步</span>
+        </div>
+        <button class="close-btn" onclick="dashboard.closeTool()">×</button>
+    </div>
+
+    <div class="tool-content training-content continual-learning-content">
+        <div class="training-config-panel">
+            <div class="config-section">
+                <h3>📥 数据接收</h3>
+                <div class="form-group">
+                    <label>数据来源</label>
+                    <input type="text" id="cl-data-source" class="form-input" value="SignalVision">
+                </div>
+                <div class="form-group">
+                    <label>路网标识</label>
+                    <input type="text" id="cl-network" class="form-input" value="production">
+                </div>
+                <div class="training-actions">
+                    <button class="btn btn-secondary" onclick="dashboard.receiveContinualLearningSample()">
+                        <span class="btn-icon">📥</span>
+                        接收样例数据
+                    </button>
+                    <button class="btn btn-secondary" onclick="dashboard.refreshContinualLearning()">
+                        <span class="btn-icon">🔄</span>
+                        刷新状态
+                    </button>
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h3>🧠 离线更新</h3>
+                <div class="form-group">
+                    <label>数据批次</label>
+                    <select id="cl-batch-select" class="form-select">
+                        <option value="">自动选择最新批次</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>基础模型</label>
+                    <select id="cl-source-model" class="form-select">
+                        <option value="">不指定基础模型</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>更新后模型名称</label>
+                    <input type="text" id="cl-target-model" class="form-input" placeholder="例如: mappo_continual_v1">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>更新轮数</label>
+                        <input type="number" id="cl-update-rounds" class="form-input" value="1" min="1" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>学习率</label>
+                        <input type="number" id="cl-learning-rate" class="form-input" value="0.0003" min="0.00001" max="0.01" step="0.00001">
+                    </div>
+                </div>
+                <div class="training-actions">
+                    <button class="btn btn-primary btn-large" onclick="dashboard.startContinualLearningUpdate()">
+                        <span class="btn-icon">🚀</span>
+                        开始离线更新
+                    </button>
+                </div>
+            </div>
+
+            <div class="config-section">
+                <h3>📤 参数推送</h3>
+                <div class="form-group">
+                    <label>前端接收地址</label>
+                    <input type="text" id="cl-push-endpoint" class="form-input" placeholder="例如: http://SignalVision/api/models/update">
+                </div>
+                <div class="training-actions">
+                    <button class="btn btn-secondary" onclick="dashboard.pushContinualLearningParameters()">
+                        <span class="btn-icon">📤</span>
+                        生成推送记录
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="training-status-panel">
+            <div class="status-content continual-learning-status">
+                <div class="status-header">
+                    <h3>持续学习状态</h3>
+                    <div class="status-badge" id="cl-status-badge">待命</div>
+                </div>
+
+                <div class="continual-flow">
+                    <div class="flow-step">
+                        <div class="flow-icon">1</div>
+                        <div class="flow-title">数据接收</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-icon">2</div>
+                        <div class="flow-title">离线更新</div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-icon">3</div>
+                        <div class="flow-title">参数推送</div>
+                    </div>
+                </div>
+
+                <div class="metrics-section">
+                    <h4>当前概览</h4>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">最新批次</div>
+                            <div class="metric-value compact" id="cl-latest-batch">-</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">记录数量</div>
+                            <div class="metric-value compact" id="cl-record-count">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">最新更新</div>
+                            <div class="metric-value compact" id="cl-latest-update">-</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">参数清单</div>
+                            <div class="metric-value compact path" id="cl-package-path">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-section">
+                    <h4>已接收批次</h4>
+                    <div class="batch-list" id="cl-batch-list">
+                        <div class="loading-message">暂无数据批次</div>
+                    </div>
+                </div>
+
+                <div class="log-section">
+                    <h4>持续学习日志</h4>
+                    <div class="log-container" id="cl-log">
+                        <div class="log-entry">[系统] 等待数据推送...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
