@@ -1573,7 +1573,7 @@ import requests
 
 def push_traffic_data(junction_id, data):
     requests.post(
-        f'http://dashboard:8080/api/junctions/{junction_id}/update',
+        f'http://dashboard:8081/api/junctions/{junction_id}/update',
         json={
             'lane_data': {
                 'lane_1': {
@@ -1602,7 +1602,7 @@ def push_traffic_data(junction_id, data):
 {
   "server": {
     "host": "0.0.0.0",
-    "port": 8080,
+    "port": 8081,
     "debug": false
   },
   "map": {
@@ -1675,12 +1675,12 @@ bash start.sh
 或手动启动：
 
 ```bash
-python server.py --host 0.0.0.0 --port 8080 --map 81
+python server.py --host 0.0.0.0 --port 8081 --map 81
 ```
 
 #### 访问界面
 
-打开浏览器访问：`http://localhost:8080`
+打开浏览器访问：`http://localhost:8081`
 
 ### 8.2 使用流程
 
@@ -1694,7 +1694,7 @@ python server.py --host 0.0.0.0 --port 8080 --map 81
 
 **方式2：API调用**
 ```bash
-curl -X POST http://localhost:8080/api/simulation/start \
+curl -X POST http://localhost:8081/api/simulation/start \
   -H "Content-Type: application/json" \
   -d '{
     "config": "ppo",
@@ -1721,7 +1721,7 @@ curl -X POST http://localhost:8080/api/simulation/start \
 
 点击"停止仿真"按钮或调用API：
 ```bash
-curl -X POST http://localhost:8080/api/simulation/stop
+curl -X POST http://localhost:8081/api/simulation/stop
 ```
 
 ### 8.3 高级功能
@@ -1729,7 +1729,7 @@ curl -X POST http://localhost:8080/api/simulation/stop
 #### 训练模型
 
 ```bash
-curl -X POST http://localhost:8080/api/tools/training/start \
+curl -X POST http://localhost:8081/api/tools/training/start \
   -H "Content-Type: application/json" \
   -d '{
     "map_name": "81",
@@ -1741,7 +1741,7 @@ curl -X POST http://localhost:8080/api/tools/training/start \
 #### 对比实验
 
 ```bash
-curl -X POST http://localhost:8080/api/tools/comparison/start \
+curl -X POST http://localhost:8081/api/tools/comparison/start \
   -H "Content-Type: application/json" \
   -d '{
     "experiment_name": "PPO vs MaxPressure",
@@ -1755,7 +1755,7 @@ curl -X POST http://localhost:8080/api/tools/comparison/start \
 #### 数据分析
 
 ```bash
-curl -X POST http://localhost:8080/api/tools/data/query \
+curl -X POST http://localhost:8081/api/tools/data/query \
   -H "Content-Type: application/json" \
   -d '{
     "start_time": "2024-01-01 00:00:00",
@@ -1812,7 +1812,7 @@ curl -X POST http://localhost:8080/api/tools/data/query \
 pip install gunicorn
 
 # 启动服务
-gunicorn -w 4 -b 0.0.0.0:8080 server:app
+gunicorn -w 4 -b 0.0.0.0:8081 server:app
 ```
 
 #### 使用Nginx反向代理
@@ -1823,7 +1823,7 @@ server {
     server_name dashboard.example.com;
     
     location / {
-        proxy_pass http://127.0.0.1:8080;
+        proxy_pass http://127.0.0.1:8081;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
     }

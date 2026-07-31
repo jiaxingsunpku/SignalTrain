@@ -47,7 +47,7 @@ while [[ $# -gt 0 ]]; do
             echo ""
             echo "配置文件示例（config.json）："
             echo '  {'
-            echo '    "server": {"host": "0.0.0.0", "port": 8080},'
+            echo '    "server": {"host": "0.0.0.0", "port": 8081},'
             echo '    "map": {"directory": "cache", "default_map": "81"}'
             echo '  }'
             exit 0
@@ -121,7 +121,7 @@ PY
         PORT="$($PYTHON_CMD - <<PY
 import json
 with open("$CONFIG_FILE", "r", encoding="utf-8") as f:
-    print(json.load(f).get("server", {}).get("port", 8080))
+    print(json.load(f).get("server", {}).get("port", 8081))
 PY
 )"
     fi
@@ -137,7 +137,7 @@ PY
 else
     echo "警告: 配置文件不存在: $CONFIG_FILE"
     [[ -z "$HOST" ]] && HOST="0.0.0.0"
-    [[ -z "$PORT" ]] && PORT="8080"
+    [[ -z "$PORT" ]] && PORT="8081"
     [[ -z "$MAP_NAME" ]] && MAP_NAME="81"
 fi
 

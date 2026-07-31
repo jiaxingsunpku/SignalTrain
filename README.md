@@ -91,7 +91,7 @@ SignalTrain/
 │   └── network_data_loader.py# 解析 .net.xml → Dashboard 网络数据
 │
 ├── dashboard/                # Flask Web 平台
-│   ├── server.py             # 主服务（Flask + CORS，端口 8080）
+│   ├── server.py             # 主服务（Flask + CORS，端口 8081）
 │   ├── start.sh              # 启动脚本（自动激活 conda 环境 traffic）
 │   ├── config.json           # 服务器/地图/UI/TDengine 配置
 │   ├── inference_config.json # 推理模式参数组
@@ -178,10 +178,10 @@ cd dashboard
 ./start.sh
 
 # 指定地址 / 端口 / 地图 / 调试模式
-./start.sh --host 0.0.0.0 --port 8080 --map ezhou --debug
+./start.sh --host 0.0.0.0 --port 8081 --map ezhou --debug
 ```
 
-启动后访问 `http://localhost:8080`。
+启动后访问 `http://localhost:8081`。
 
 ---
 
@@ -204,7 +204,7 @@ cd dashboard
 
 - **训练配置**：`trainer/configs/agents/tsc/*.yml`（`base.yml` 为公共基类，各算法继承）；`trainer/configs/sim/*.cfg` 为 SUMO 仿真配置。
 - **Dashboard 配置**：`dashboard/config.json`
-  - `server`：监听地址（默认 `0.0.0.0:8080`）
+  - `server`：监听地址（默认 `0.0.0.0:8081`）
   - `map`：默认地图（`ezhou`）、缓存目录、网络数据文件名
   - `dashboard`：UI 显示选项（边/节点/路口/拥堵可视化等）
   - `tdengine`：时序数据库地址（`localhost:6060`，用于交通数据存储，部分功能为框架占位）

@@ -47,7 +47,7 @@ def load_config():
     else:
         print("[Server] 警告：config.json不存在，使用默认配置")
         return {
-            "server": {"host": "0.0.0.0", "port": 8080, "debug": False},
+            "server": {"host": "0.0.0.0", "port": 8081, "debug": False},
             "map": {
                 "directory": "cache",
                 "default_map": "81",
